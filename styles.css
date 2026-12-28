@@ -183,6 +183,11 @@ a-scene {
     bottom: auto;
   }
 
+  body.audio-page #music-button {
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
   .mobile-home-menu {
     position: fixed;
     inset: 0;

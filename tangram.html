@@ -10,7 +10,7 @@
     <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
     <script src="script.js"></script>
 </head>
-<body>
+<body class="audio-page">
     <div class="container">
         <div class="menu">
             <a href="https://nervioignoto.bandcamp.com/album/02-03-2024">
@@ -27,7 +27,7 @@
         <a-scene background="color: black" cursor="rayOrigin: mouse">
             <a-entity camera look-controls="enabled: faslse"></a-entity>
             <a-plane position="0 0 0" rotation="-90 0 0" width="100" height="100" color="#333"></a-plane>
-            <a-entity id="audio" position="0 0 0" sound="src: url(music/cortesaudio/tangram.mp3); autoplay: true;"></a-entity>
+            <audio id="background-music" src="music/cortesaudio/tangram.mp3" autoplay loop preload="auto" playsinline></audio>
             <a-assets>
                 <a-asset-item id="tangram1" src="img/tangram/tangram1.gltf"></a-asset-item>
                 <a-asset-item id="tangram2" src="img/tangram/tangram2.gltf"></a-asset-item>
@@ -68,5 +68,6 @@
              animation__fall="property: position; to: 20 0 -40; dur: 120000; easing: linear;"></a-entity> 
         </a-scene>
     </div>
+    <button id="music-button" type="button" hidden>Activar música</button>
 </body>
 </html>

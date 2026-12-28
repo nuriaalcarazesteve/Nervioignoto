@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nervio Ignoto</title>
+    <link rel="icon" type="gltf" href="img/GLTF/Recurso 15.gltf">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="img/logos/favicon.png">
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <audio id="background-music" src="music/Nervio Ignoto - 02-03-2024 - 04 4.mp3" autoplay loop preload="auto"></audio>
+    <a-scene loading-screen="enabled: false" vr-mode-ui="enabled:true" cursor="rayOrigin: mouse" raycaster="objects: .menu-link">
+       
+        <a-assets>
+            <img id="background" src="img/NervioIgnotoperro.jpeg">
+            <a-asset-item id="tangram" src="img/tangram/tangramindex.gltf"></a-asset-item>
+            <a-asset-item id="concreto" src="img/cilindros/concreto3.gltf"></a-asset-item>
+            <a-asset-item id="logo3d" src="img/logos/logo-index.glb"></a-asset-item>
+        </a-assets>
+        <a-sky src="#background"></a-sky>
+        
+        <a-entity look-controls="enabled: true">
+            <a-entity id="menucentral">
+                <a-entity id="tangram-model" class="menu-link" data-href="tangram.html" position="5 1.3 -5" rotation="60 20 9" gltf-model="#tangram" scale="20 20 20" animation="property: rotation; to: 50 -360 0; dur: 9000; easing: linear; loop: true"></a-entity>
+                <a-entity id="concreto-model" class="menu-link" data-href="concreto.html" position="-5 1.3 -5" rotation="0 70 0" gltf-model="#concreto" scale="20 20 20" animation="property: rotation; to: 70 -360 10; dur: 9500; easing: linear; loop: true"></a-entity>
+                <a-entity id="logo3d-model" class="menu-link" data-href="nervioignoto.html" position="0 1.3 -5" rotation="0 0 0" gltf-model="#logo3d" scale="15 15 15" animation="property: rotation; to: 0 -360 0; dur: 9500; easing: linear; loop: true"></a-entity>
+            </a-entity>
+          </a-entity>
+    </a-scene>
+    <button id="music-button" type="button" hidden>Activar música</button>
+</body>
+
+</html>

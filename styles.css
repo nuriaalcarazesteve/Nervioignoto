@@ -151,6 +151,8 @@ a-scene {
 /* Media query para pantallas más pequeñas */
 @media screen and (max-width: 768px) {
   .menu {
+    top: env(safe-area-inset-top, 0px);
+    right: env(safe-area-inset-right, 0px);
     justify-content: center; /* Centra los elementos en pantallas más pequeñas */
     gap: 4px;
     padding: 8px;
@@ -177,7 +179,7 @@ a-scene {
   }
 
   #music-button {
-    top: 12px;
+    top: calc(12px + env(safe-area-inset-top, 0px));
     bottom: auto;
   }
 
@@ -233,12 +235,12 @@ a-scene {
     display: flex;
     width: 100%;
     height: auto;
-    min-height: 100vh;
+    min-height: 100svh;
     flex-direction: column;
     align-items: center;
     gap: 20px;
     box-sizing: border-box;
-    padding: 76px 16px 24px;
+    padding: calc(76px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
   }
 
   .nervioignoto-page .container > a {
@@ -274,6 +276,21 @@ a-scene {
     max-width: 640px;
     height: auto;
     margin: 0 auto;
+  }
+}
+
+@supports (min-height: 100dvh) {
+  @media screen and (max-width: 768px) {
+    .nervioignoto-page .container {
+      min-height: 100dvh;
+    }
+
+    .nervioignoto-page .video1,
+    .nervioignoto-page .video2,
+    .nervioignoto-page .video3,
+    .nervioignoto-page .video4 {
+      max-height: 70dvh;
+    }
   }
 }
 

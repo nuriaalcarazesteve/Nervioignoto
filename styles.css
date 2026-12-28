@@ -230,63 +230,97 @@ a-scene {
   }
 
   .nervioignoto-page {
-    min-height: 100%;
-    height: auto;
-    overflow-x: hidden;
+    min-height: 100svh;
+    height: 100svh;
+    overflow: hidden;
     background-attachment: scroll;
+    background-position: center;
   }
 
   .nervioignoto-page .container {
-    display: flex;
+    position: relative;
+    display: block;
     width: 100%;
-    height: auto;
-    min-height: 100svh;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
     box-sizing: border-box;
-    padding: calc(76px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 0;
   }
 
   .nervioignoto-page .container > a {
-    display: block;
-    width: min(75vw, 320px);
+    position: static;
   }
 
   .nervioignoto-page .logo {
-    position: static;
+    position: absolute;
+    top: 50%;
+    left: 50%;
     display: block;
-    width: 100%;
+    width: min(66vw, 280px);
     height: auto;
-    transform: none;
+    transform: translate(-50%, -50%);
   }
 
   .nervioignoto-page .video1,
   .nervioignoto-page .video2,
   .nervioignoto-page .video3,
   .nervioignoto-page .video4 {
-    position: static;
+    position: absolute;
     display: block;
-    width: 100%;
-    max-width: 640px;
-    max-height: 70vh;
+    max-width: none;
+    max-height: 34vh;
     height: auto;
     transform: none;
+    object-fit: contain;
+  }
+
+  .nervioignoto-page .video1 {
+    top: 24%;
+    left: 0;
+    width: 55vw;
+    z-index: 2;
+  }
+
+  .nervioignoto-page .video2 {
+    top: 36%;
+    right: 0;
+    width: 56vw;
+    z-index: 3;
+  }
+
+  .nervioignoto-page .video3 {
+    top: 16%;
+    left: 39%;
+    width: 48vw;
+    z-index: 2;
+  }
+
+  .nervioignoto-page .video4 {
+    top: 57%;
+    left: 40%;
+    width: 42vw;
+    z-index: 2;
   }
 
   .nervioignoto-page .foto1 {
-    position: static;
+    position: absolute;
+    top: 70%;
+    left: -10%;
     display: block;
-    width: 100%;
-    max-width: 640px;
+    width: 56vw;
+    max-width: none;
     height: auto;
-    margin: 0 auto;
+    margin: 0;
+    z-index: 1;
   }
 }
 
 @supports (min-height: 100dvh) {
   @media screen and (max-width: 768px) {
+    .nervioignoto-page,
     .nervioignoto-page .container {
+      height: 100dvh;
       min-height: 100dvh;
     }
 
@@ -294,7 +328,7 @@ a-scene {
     .nervioignoto-page .video2,
     .nervioignoto-page .video3,
     .nervioignoto-page .video4 {
-      max-height: 70dvh;
+      max-height: 34dvh;
     }
   }
 }

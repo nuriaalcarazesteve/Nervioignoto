@@ -26,6 +26,9 @@ body, html {
 #music-button[hidden] {
   display: none;
 }
+.mobile-home-menu {
+  display: none;
+}
 backgound {
   margin-top: 0%;
   margin-bottom: 0%;
@@ -53,6 +56,24 @@ body {
 }
 body.concreto-page {
   background: blue;
+}
+
+body.concreto-page .container {
+  height: 0;
+}
+
+a-scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  a-scene {
+    height: 100dvh;
+  }
 }
 
 .container {
@@ -131,11 +152,163 @@ body.concreto-page {
 @media screen and (max-width: 768px) {
   .menu {
     justify-content: center; /* Centra los elementos en pantallas más pequeñas */
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+  }
+
+  .menu a {
+    display: flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
   }
 
   .logoi,
   .logob,
   .logoni {
-    margin-right: 10px; /* Reduce el margen a la derecha para pantallas más pequeñas */
+    width: 32px;
+    max-height: 32px;
+    margin: 0;
+  }
+
+  #music-button {
+    top: 12px;
+    bottom: auto;
+  }
+
+  .mobile-home-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: block;
+    pointer-events: none;
+  }
+
+  .mobile-home-menu a {
+    position: absolute;
+    left: 50%;
+    display: block;
+    width: min(86vw, 360px);
+    min-height: 88px;
+    height: 20vh;
+    max-height: 170px;
+    transform: translateX(-50%);
+    font-size: 0;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .mobile-tangram-link {
+    top: 11%;
+  }
+
+  .mobile-logo-link {
+    top: 41%;
+  }
+
+  .mobile-concreto-link {
+    bottom: 4%;
+  }
+
+  .mobile-home-menu a:focus-visible {
+    border-radius: 50%;
+    outline: 2px solid white;
+    outline-offset: 2px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .nervioignoto-page {
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    background-attachment: scroll;
+  }
+
+  .nervioignoto-page .container {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-sizing: border-box;
+    padding: 76px 16px 24px;
+  }
+
+  .nervioignoto-page .container > a {
+    display: block;
+    width: min(75vw, 320px);
+  }
+
+  .nervioignoto-page .logo {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .nervioignoto-page .video1,
+  .nervioignoto-page .video2,
+  .nervioignoto-page .video3,
+  .nervioignoto-page .video4 {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    max-height: 70vh;
+    height: auto;
+    transform: none;
+  }
+
+  .nervioignoto-page .foto1 {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 900px) and (max-height: 600px) and (orientation: landscape) {
+  .mobile-home-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: block;
+    pointer-events: none;
+  }
+
+  .mobile-home-menu a {
+    position: absolute;
+    top: 50%;
+    display: block;
+    width: 28vw;
+    height: 64vh;
+    max-height: none;
+    min-height: 64px;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .mobile-home-menu .mobile-tangram-link {
+    left: 67%;
+  }
+
+  .mobile-home-menu .mobile-logo-link {
+    left: 36%;
+  }
+
+  .mobile-home-menu .mobile-concreto-link {
+    left: 5%;
+    bottom: auto;
   }
 }
